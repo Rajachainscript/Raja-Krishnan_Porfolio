@@ -1,227 +1,346 @@
 import React, { useState } from 'react';
-import { 
-  Terminal, 
-  Cpu, 
-  Sparkles, 
-  Network, 
-  Server, 
-  Database, 
-  Cloud, 
-  ArrowUpRight, 
-  CheckCircle2, 
-  Code2,
+import {
+  Cpu,
   Workflow,
+  Server,
+  Database,
+  Cloud,
+  Code2,
+  BarChart3,
+  Layers,
+  Terminal,
+  Flame,
+  Boxes,
+  Compass,
+  Zap,
+  ShieldCheck,
   Globe2,
-  BarChart3
+  Sparkles,
 } from 'lucide-react';
 
-interface SkillCategory {
-  title: string;
+type SkillFilter = 'All' | 'AI & GenAI' | 'Backend & APIs' | 'Databases' | 'Cloud & Data';
+
+interface SkillCard {
+  name: string;
+  shortMark: string;
+  category: string;
+  group: Exclude<SkillFilter, 'All'>;
+  proficiency: number;
+  barGradient: string;
+  valueColor: string;
+  iconColor: string;
   icon: React.ReactNode;
-  description: string;
-  skills: string[];
-  gradient: string;
-  borderGlow: string;
 }
 
-export const AboutSection: React.FC = () => {
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+const FILTER_TABS: SkillFilter[] = [
+  'All',
+  'AI & GenAI',
+  'Backend & APIs',
+  'Databases',
+  'Cloud & Data',
+];
 
-  const skillCategories: SkillCategory[] = [
-    {
-      title: 'Data Analysis & Engineering',
-      icon: <BarChart3 size={20} className="text-red-400" />,
-      description: 'Business intelligence pipelines, automated ETL workflows & executive dashboards',
-      skills: ['Power BI', 'Data Analysis', 'Data Engineering', 'ETL Pipelines', 'Data Visualization'],
-      gradient: 'from-red-950/60 via-neutral-950/50 to-black/70',
-      borderGlow: 'border-red-500/40 hover:border-red-500/80 shadow-[0_0_25px_rgba(239,68,68,0.2)]',
-    },
-    {
-      title: 'Programming',
-      icon: <Code2 size={20} className="text-orange-400" />,
-      description: 'Core programming foundations for high-concurrency AI systems',
-      skills: ['Python', 'SQL'],
-      gradient: 'from-orange-950/40 via-red-950/20 to-black/60',
-      borderGlow: 'border-orange-500/30 hover:border-orange-500/70 shadow-[0_0_20px_rgba(249,115,22,0.12)]',
-    },
-    {
-      title: 'AI / ML',
-      icon: <Cpu size={20} className="text-amber-400" />,
-      description: 'Deep learning architectures, intent classification & sentiment analysis models',
-      skills: ['PyTorch', 'Scikit-learn', 'NLP', 'Sentiment Analysis'],
-      gradient: 'from-amber-950/40 via-neutral-950/40 to-black/60',
-      borderGlow: 'border-amber-500/30 hover:border-amber-500/70 shadow-[0_0_20px_rgba(245,158,11,0.12)]',
-    },
-    {
-      title: 'Generative AI & Agentic Systems',
-      icon: <Workflow size={20} className="text-rose-400" />,
-      description: 'Multi-agent orchestration, state graphs & retrieval-augmented generation',
-      skills: ['LLMs', 'RAG', 'Prompt Engineering', 'LangChain', 'LangGraph', 'Multi-Agent Systems'],
-      gradient: 'from-rose-950/50 via-red-950/30 to-black/60',
-      borderGlow: 'border-rose-500/40 hover:border-rose-500/80 shadow-[0_0_25px_rgba(244,63,94,0.18)]',
-    },
-    {
-      title: 'Backend & Web Development',
-      icon: <Server size={20} className="text-orange-400" />,
-      description: 'Asynchronous microservices, token-streaming endpoints & REST APIs',
-      skills: ['FastAPI', 'Flask', 'REST APIs'],
-      gradient: 'from-red-950/40 via-neutral-950/40 to-black/60',
-      borderGlow: 'border-orange-500/30 hover:border-orange-500/70 shadow-[0_0_20px_rgba(249,115,22,0.12)]',
-    },
-    {
-      title: 'Databases & Vector Stores',
-      icon: <Database size={20} className="text-rose-400" />,
-      description: 'High-dimensional embeddings, semantic retrieval & low-latency caching',
-      skills: ['PostgreSQL', 'ChromaDB', 'Redis'],
-      gradient: 'from-rose-950/40 via-neutral-950/40 to-black/60',
-      borderGlow: 'border-rose-500/30 hover:border-rose-500/70 shadow-[0_0_20px_rgba(244,63,94,0.14)]',
-    },
-    {
-      title: 'Cloud & DevOps',
-      icon: <Cloud size={20} className="text-red-400" />,
-      description: 'Containerized microservices, serverless scale & production deployments',
-      skills: ['AWS', 'GCP', 'Docker'],
-      gradient: 'from-red-950/40 via-neutral-950/40 to-black/60',
-      borderGlow: 'border-red-500/30 hover:border-red-500/70 shadow-[0_0_20px_rgba(239,68,68,0.14)]',
-    },
-  ];
+const SKILLS: SkillCard[] = [
+  {
+    name: 'Python',
+    shortMark: 'py',
+    category: 'Language',
+    group: 'Backend & APIs',
+    proficiency: 92,
+    barGradient: 'from-[#10B981] to-[#34D399]',
+    valueColor: 'text-[#34D399]',
+    iconColor: 'text-[#34D399]',
+    icon: <Code2 size={20} />,
+  },
+  {
+    name: 'LangGraph',
+    shortMark: 'lg',
+    category: 'Agentic AI',
+    group: 'AI & GenAI',
+    proficiency: 88,
+    barGradient: 'from-[#7C3AED] to-[#C084FC]',
+    valueColor: 'text-[#C084FC]',
+    iconColor: 'text-[#C084FC]',
+    icon: <Workflow size={20} />,
+  },
+  {
+    name: 'LLMs & RAG',
+    shortMark: 'rg',
+    category: 'GenAI',
+    group: 'AI & GenAI',
+    proficiency: 90,
+    barGradient: 'from-[#F59E0B] to-[#FBBF24]',
+    valueColor: 'text-[#FBBF24]',
+    iconColor: 'text-[#FBBF24]',
+    icon: <Sparkles size={20} />,
+  },
+  {
+    name: 'FastAPI',
+    shortMark: 'fa',
+    category: 'Backend',
+    group: 'Backend & APIs',
+    proficiency: 89,
+    barGradient: 'from-[#3B82F6] to-[#818CF8]',
+    valueColor: 'text-[#818CF8]',
+    iconColor: 'text-[#818CF8]',
+    icon: <Zap size={20} />,
+  },
+  {
+    name: 'PostgreSQL',
+    shortMark: 'pg',
+    category: 'Database',
+    group: 'Databases',
+    proficiency: 82,
+    barGradient: 'from-[#06B6D4] to-[#22D3EE]',
+    valueColor: 'text-[#22D3EE]',
+    iconColor: 'text-[#22D3EE]',
+    icon: <Database size={20} />,
+  },
+  {
+    name: 'LangChain',
+    shortMark: 'lc',
+    category: 'GenAI',
+    group: 'AI & GenAI',
+    proficiency: 86,
+    barGradient: 'from-[#6366F1] to-[#A78BFA]',
+    valueColor: 'text-[#A78BFA]',
+    iconColor: 'text-[#A78BFA]',
+    icon: <Layers size={20} />,
+  },
+  {
+    name: 'PyTorch',
+    shortMark: 'pt',
+    category: 'AI / ML',
+    group: 'AI & GenAI',
+    proficiency: 78,
+    barGradient: 'from-[#84CC16] to-[#A3E635]',
+    valueColor: 'text-[#A3E635]',
+    iconColor: 'text-[#A3E635]',
+    icon: <Flame size={20} />,
+  },
+  {
+    name: 'ChromaDB',
+    shortMark: 'ch',
+    category: 'Vector DB',
+    group: 'Databases',
+    proficiency: 85,
+    barGradient: 'from-[#0EA5E9] to-[#38BDF8]',
+    valueColor: 'text-[#38BDF8]',
+    iconColor: 'text-[#38BDF8]',
+    icon: <Compass size={20} />,
+  },
+  {
+    name: 'Hugging Face',
+    shortMark: 'hf',
+    category: 'NLP',
+    group: 'AI & GenAI',
+    proficiency: 80,
+    barGradient: 'from-[#F59E0B] to-[#FCD34D]',
+    valueColor: 'text-[#FCD34D]',
+    iconColor: 'text-[#FCD34D]',
+    icon: <Cpu size={20} />,
+  },
+  {
+    name: 'Flask & REST',
+    shortMark: 'fl',
+    category: 'Backend',
+    group: 'Backend & APIs',
+    proficiency: 84,
+    barGradient: 'from-[#10B981] to-[#6EE7B7]',
+    valueColor: 'text-[#6EE7B7]',
+    iconColor: 'text-[#6EE7B7]',
+    icon: <Server size={20} />,
+  },
+  {
+    name: 'Redis',
+    shortMark: 'rd',
+    category: 'Cache',
+    group: 'Databases',
+    proficiency: 76,
+    barGradient: 'from-[#8B5CF6] to-[#E879F9]',
+    valueColor: 'text-[#E879F9]',
+    iconColor: 'text-[#E879F9]',
+    icon: <Terminal size={20} />,
+  },
+  {
+    name: 'Docker',
+    shortMark: 'dk',
+    category: 'DevOps',
+    group: 'Cloud & Data',
+    proficiency: 80,
+    barGradient: 'from-[#38BDF8] to-[#818CF8]',
+    valueColor: 'text-[#38BDF8]',
+    iconColor: 'text-[#38BDF8]',
+    icon: <Boxes size={20} />,
+  },
+  {
+    name: 'AWS & GCP',
+    shortMark: 'cl',
+    category: 'Cloud',
+    group: 'Cloud & Data',
+    proficiency: 75,
+    barGradient: 'from-[#06B6D4] to-[#67E8F9]',
+    valueColor: 'text-[#67E8F9]',
+    iconColor: 'text-[#67E8F9]',
+    icon: <Cloud size={20} />,
+  },
+  {
+    name: 'SQL',
+    shortMark: 'sq',
+    category: 'Language',
+    group: 'Databases',
+    proficiency: 85,
+    barGradient: 'from-[#6366F1] to-[#60A5FA]',
+    valueColor: 'text-[#60A5FA]',
+    iconColor: 'text-[#60A5FA]',
+    icon: <ShieldCheck size={20} />,
+  },
+  {
+    name: 'Scikit-learn',
+    shortMark: 'sk',
+    category: 'AI / ML',
+    group: 'AI & GenAI',
+    proficiency: 79,
+    barGradient: 'from-[#F97316] to-[#FBBF24]',
+    valueColor: 'text-[#FBBF24]',
+    iconColor: 'text-[#FBBF24]',
+    icon: <Globe2 size={20} />,
+  },
+  {
+    name: 'Power BI & ETL',
+    shortMark: 'bi',
+    category: 'Analytics',
+    group: 'Cloud & Data',
+    proficiency: 82,
+    barGradient: 'from-[#A855F7] to-[#EC4899]',
+    valueColor: 'text-[#E879F9]',
+    iconColor: 'text-[#E879F9]',
+    icon: <BarChart3 size={20} />,
+  },
+];
+
+export const AboutSection: React.FC = () => {
+  const [activeFilter, setActiveFilter] = useState<SkillFilter>('All');
+
+  const filteredSkills =
+    activeFilter === 'All'
+      ? SKILLS
+      : SKILLS.filter((skill) => skill.group === activeFilter);
 
   return (
-    <section id="about" className="relative scroll-mt-24 py-24 px-6 sm:px-10 lg:px-14 overflow-hidden">
-      {/* Dark luxury red ambient background accents */}
-      <div className="absolute top-1/3 -right-40 w-[500px] h-[500px] bg-red-900/15 rounded-full blur-[160px] pointer-events-none" />
-      <div className="absolute bottom-10 -left-40 w-[450px] h-[450px] bg-orange-900/15 rounded-full blur-[150px] pointer-events-none" />
+    <section
+      id="skills"
+      className="relative scroll-mt-20 py-24 px-6 sm:px-10 bg-matrix-grid border-t border-indigo-400/10 overflow-hidden"
+    >
+      {/* Subtle violet glow behind section header */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[680px] h-[260px] bg-violet-600/12 blur-[120px] rounded-full"
+      />
 
-      <div className="max-w-[1440px] mx-auto relative z-10">
-        {/* Section Pill Badge */}
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_#EF4444]" />
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-red-400">
-            About Me & Specialized Architecture
-          </span>
+      <div className="max-w-[1280px] mx-auto relative z-10">
+        {/* Centered Header matching Reference 2 */}
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h2
+            className="font-display font-bold tracking-[0.06em] uppercase text-gradient-matrix"
+            style={{ fontSize: 'clamp(2.1rem, 4.2vw, 3.25rem)' }}
+          >
+            Technical Skills
+          </h2>
+          <p className="mt-3 font-mono text-sm sm:text-[15px] text-slate-300">
+            Production frameworks, AI architectures, and engineering stack.
+          </p>
         </div>
 
-        {/* Headline & Overview Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
-          <div className="lg:col-span-7">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-normal tracking-[-0.03em] heading-pop leading-[1.08]">
-              Engineered for{' '}
-              <span className="font-serif-italic italic accent-glow">
-                Autonomous Intelligence
-              </span>
-            </h2>
+        {/* Concise Personal Summary Strip */}
+        <div className="card-surface rounded-2xl p-6 sm:p-8 mb-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <p className="text-sm sm:text-[15px] leading-relaxed text-slate-300 max-w-3xl">
+            I’m <span className="text-white font-semibold">Raja Krishnan</span>, an AI/ML Engineer with over 1 year of hands-on experience delivering production LLM applications, RAG pipelines, and autonomous multi-agent workflows for international UK clients at{' '}
+            <span className="text-[#D8B4FE] font-medium">Monarch Global Group</span> and custom NLP APIs at{' '}
+            <span className="text-[#D8B4FE] font-medium">Chainscript Technologies</span>.
+          </p>
 
-            <div className="mt-8 space-y-5 text-[#E0E0E0] text-base md:text-lg leading-relaxed font-light">
-              <p>
-                I am an <strong className="text-white font-medium">AI Engineer</strong> with <strong className="text-white font-medium">1 year of hands-on production engineering experience</strong>, specializing in architecting production-grade Large Language Model (LLM) applications, autonomous agentic systems, and high-impact enterprise AI solutions.
-              </p>
-              <p>
-                At <span className="text-white font-medium underline decoration-red-500/50 underline-offset-4">Monarch Global Group</span>, I have directly collaborated with international UK clients to translate ambitious operational challenges into deployed, low-latency AI architectures—spanning asynchronous multi-agent pipelines, resilient RAG citation engines, and automated business workflows.
-              </p>
-            </div>
-
-            {/* Quick Proof Highlights */}
-            <div className="mt-8 flex flex-wrap gap-4 pt-4 border-t border-white/10">
-              <div className="flex items-center gap-2.5 text-xs text-neutral-300 bg-neutral-900/80 border border-white/10 px-4 py-2 rounded-full">
-                <Globe2 size={14} className="text-red-400" />
-                <span>International UK Client Implementations</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs text-neutral-300 bg-neutral-900/80 border border-white/10 px-4 py-2 rounded-full">
-                <Terminal size={14} className="text-orange-400" />
-                <span>Production LLM & Agent Deployments</span>
-              </div>
-              <div className="flex items-center gap-2.5 text-xs text-neutral-300 bg-neutral-900/80 border border-white/10 px-4 py-2 rounded-full">
-                <Network size={14} className="text-rose-400" />
-                <span>Multi-Agent LangGraph Workflows</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Luxury Metric / Focus Card */}
-          <div className="lg:col-span-5 w-full">
-            <div className="relative rounded-3xl p-8 bg-gradient-to-br from-[#2D0A0A]/90 via-[#1A0505]/85 to-[#0D0202]/95 border border-red-600/35 shadow-[0_8px_32px_rgba(220,38,38,0.18)]">
-              <div className="text-xs font-semibold uppercase tracking-wider text-red-400 mb-6 flex items-center justify-between">
-                <span>Core Engineering Thesis</span>
-                <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-              </div>
-
-              <blockquote className="text-xl font-light text-white leading-relaxed mb-6">
-                “Bridging the gap between frontier probabilistic models and resilient, production-ready enterprise execution.”
-              </blockquote>
-
-              <div className="grid grid-cols-2 gap-4 pt-6 border-t border-white/10">
-                <div>
-                  <div className="text-2xl font-bold text-white tracking-tight">1 Year</div>
-                  <div className="text-xs text-neutral-400 mt-0.5">Hands-on AI Engineering</div>
-                </div>
-                <div>
-                  <div className="text-2xl font-bold text-white tracking-tight">Global</div>
-                  <div className="text-xs text-neutral-400 mt-0.5">UK Enterprise Client Reach</div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Technical Skills Grid */}
-        <div className="mt-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          <div className="flex flex-wrap items-center gap-6 shrink-0 font-mono tabular-nums">
             <div>
-              <h3 className="text-2xl sm:text-3xl font-normal text-white tracking-tight">
-                Technical Skills & System Stack
-              </h3>
-              <p className="text-xs sm:text-sm text-neutral-400 mt-1">
-                Battle-tested frameworks, vector databases, and agent runtimes used across client deployments.
-              </p>
+              <div className="text-xl font-bold text-white">1+ Yr</div>
+              <div className="text-[11px] text-slate-400">AI Engineering</div>
             </div>
-            <div className="text-xs text-neutral-400 font-mono">
-              7 Core Categories · 21+ Technologies
+            <div className="h-8 w-px bg-white/10" aria-hidden="true" />
+            <div>
+              <div className="text-xl font-bold text-white">10+</div>
+              <div className="text-[11px] text-slate-400">Deployed Systems</div>
+            </div>
+            <div className="h-8 w-px bg-white/10" aria-hidden="true" />
+            <div>
+              <div className="text-xl font-bold text-white">UK</div>
+              <div className="text-[11px] text-slate-400">Client Delivery</div>
             </div>
           </div>
+        </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-            {skillCategories.map((cat, idx) => {
-              const isSelected = activeCategory === cat.title;
-              return (
+        {/* Interactive Filter Tabs */}
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+          {FILTER_TABS.map((tab) => {
+            const isActive = activeFilter === tab;
+            return (
+              <button
+                key={tab}
+                onClick={() => setActiveFilter(tab)}
+                className={`px-4 py-2 rounded-xl text-xs font-medium whitespace-nowrap shrink-0 transition-all duration-150 cursor-pointer ${
+                  isActive
+                    ? 'bg-purple-500/20 text-[#E9D5FF] border border-purple-400/50 shadow-[0_0_20px_rgba(168,85,247,0.22)]'
+                    : 'bg-[#0E1022]/80 text-slate-400 border border-white/10 hover:text-white hover:border-indigo-400/35'
+                }`}
+              >
+                {tab}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 4-Column Skill Matrix Grid matching Reference 2 */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          {filteredSkills.map((skill) => (
+            <div
+              key={skill.name}
+              className="card-surface rounded-2xl p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(76,29,149,0.22)] flex flex-col justify-between min-h-[172px]"
+            >
+              {/* Top Row: Icon tile + Category tag */}
+              <div className="flex items-start justify-between gap-3 mb-5">
                 <div
-                  key={cat.title}
-                  onClick={() => setActiveCategory(isSelected ? null : cat.title)}
-                  className={`relative p-6 rounded-3xl border transition-all duration-300 cursor-pointer bg-gradient-to-br ${cat.gradient} ${cat.borderGlow} ${
-                    isSelected ? 'ring-2 ring-red-500/50 scale-[1.02]' : 'hover:-translate-y-1'
-                  }`}
+                  className={`w-11 h-11 rounded-xl bg-[#090B1A] border border-white/10 flex items-center justify-center ${skill.iconColor}`}
                 >
-                  {/* Category Header */}
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-10 h-10 rounded-2xl bg-black/40 border border-white/10 flex items-center justify-center">
-                      {cat.icon}
-                    </div>
-                    <span className="text-[10px] font-mono tracking-wider text-neutral-400 uppercase">
-                      0{idx + 1}
-                    </span>
-                  </div>
-
-                  <h4 className="text-base font-semibold text-white tracking-tight mb-2">
-                    {cat.title}
-                  </h4>
-                  <p className="text-xs text-neutral-400 leading-relaxed mb-6 min-h-[36px]">
-                    {cat.description}
-                  </p>
-
-                  {/* Skills Chips */}
-                  <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
-                    {cat.skills.map((skill) => (
-                      <span
-                        key={skill}
-                        className="text-xs font-medium px-3 py-1.5 rounded-xl bg-white/[0.07] border border-white/10 text-neutral-200 hover:text-white hover:bg-red-500/20 hover:border-red-500/40 transition-colors"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
+                  {skill.icon}
                 </div>
-              );
-            })}
-          </div>
+                <span className="px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/10 text-[11px] font-medium text-slate-400 whitespace-nowrap shrink-0">
+                  {skill.category}
+                </span>
+              </div>
+
+              {/* Skill Title */}
+              <div className="mb-4">
+                <h3 className="font-display text-lg font-semibold text-white tracking-tight">
+                  {skill.name}
+                </h3>
+              </div>
+
+              {/* Bottom Proficiency Row & Gradient Progress Bar */}
+              <div>
+                <div className="flex items-center justify-between text-xs mb-2">
+                  <span className="text-slate-400">Proficiency</span>
+                  <span className={`font-mono font-semibold tabular-nums ${skill.valueColor}`}>
+                    {skill.proficiency}%
+                  </span>
+                </div>
+                <div className="w-full h-1.5 rounded-full bg-white/[0.08] overflow-hidden">
+                  <div
+                    className={`h-full rounded-full bg-gradient-to-r ${skill.barGradient}`}
+                    style={{ width: `${skill.proficiency}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

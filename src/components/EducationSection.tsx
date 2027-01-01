@@ -1,38 +1,28 @@
 import React from 'react';
-import { 
-  GraduationCap, 
-  Award, 
-  BookOpen, 
-  CheckCircle2, 
-  ExternalLink, 
-  Sparkles, 
-  Calendar,
-  Building,
-  BookmarkCheck
-} from 'lucide-react';
+import { GraduationCap, Award, Building2, CheckCircle2 } from 'lucide-react';
 
 export const EducationSection: React.FC = () => {
   const certifications = [
     {
       institution: 'Harvard University',
       title: 'CS50: Introduction to Computer Science with Python',
-      tag: 'Computer Science & Python Mastery',
-      skills: ['Python Foundations', 'Object-Oriented Programming', 'Algorithms', 'Data Structures', 'Testing & Debugging'],
-      link: '#',
+      focus: 'Computer Science & Python',
+      accent: 'text-[#34D399]',
+      skills: ['Python Foundations', 'OOP', 'Algorithms', 'Data Structures', 'Testing & Debugging'],
     },
     {
       institution: 'Harvard University',
       title: 'CS50: Introduction to Artificial Intelligence with Python',
-      tag: 'AI Algorithms & Machine Learning',
-      skills: ['Search Algorithms', 'Knowledge Graphs', 'Probabilistic Inference', 'Machine Learning', 'Neural Networks', 'NLP'],
-      link: '#',
+      focus: 'AI & Machine Learning',
+      accent: 'text-[#C084FC]',
+      skills: ['Search Algorithms', 'Knowledge Graphs', 'Probabilistic Inference', 'Neural Networks', 'NLP'],
     },
     {
       institution: 'IBM',
       title: 'Data Science Foundations & Big Data Essentials',
-      tag: 'Data Science & Big Data Engineering',
-      skills: ['Data Science Methodology', 'Big Data Architecture', 'Hadoop & Spark Concepts', 'Data Mining', 'Predictive Modeling'],
-      link: '#',
+      focus: 'Data Science & Big Data',
+      accent: 'text-[#38BDF8]',
+      skills: ['Data Science Methodology', 'Big Data Architecture', 'Hadoop & Spark', 'Data Mining'],
     },
   ];
 
@@ -45,138 +35,108 @@ export const EducationSection: React.FC = () => {
   ];
 
   return (
-    <section id="education" className="relative scroll-mt-24 py-24 px-6 sm:px-10 lg:px-14 overflow-hidden border-t border-white/10 bg-transparent">
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 -right-32 w-[550px] h-[550px] bg-red-950/20 rounded-full blur-[170px] pointer-events-none" />
-      <div className="absolute bottom-10 -left-32 w-[500px] h-[500px] bg-orange-950/20 rounded-full blur-[160px] pointer-events-none" />
+    <section
+      id="education"
+      className="relative scroll-mt-20 py-24 px-6 sm:px-10 bg-hero-grid border-t border-indigo-400/10 overflow-hidden"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-1/3 -right-32 w-[460px] h-[460px] rounded-full bg-violet-600/12 blur-[150px]"
+      />
 
-      <div className="max-w-[1440px] mx-auto relative z-10">
-        {/* Section Pill Badge */}
-        <div className="flex items-center gap-2 mb-4">
-          <div className="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_#EF4444]" />
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-red-400">
-            Academic Credentials & Verified Certifications
-          </span>
-        </div>
-
-        {/* Section Headline */}
-        <div className="max-w-2xl mb-16">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.03em] heading-pop leading-tight">
-            Education &{' '}
-            <span className="font-serif-italic italic accent-glow">
-              Certifications
-            </span>
+      <div className="max-w-[1280px] mx-auto relative z-10">
+        {/* Centered Header */}
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <h2
+            className="font-display font-bold tracking-[0.04em] uppercase text-gradient-matrix"
+            style={{ fontSize: 'clamp(2rem, 4vw, 3.1rem)' }}
+          >
+            Education &amp; Credentials
           </h2>
-          <p className="mt-4 text-[#E0E0E0] text-sm sm:text-base leading-relaxed font-light">
-            Formal business analytics degree paired with world-class computer science and artificial intelligence credentials.
+          <p className="mt-3 font-mono text-sm sm:text-[15px] text-slate-300">
+            Academic analytics foundation paired with verified CS and AI programs.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Education Block (Left Column) */}
-          <div className="lg:col-span-5 space-y-6">
-            <div 
-              className="p-8 sm:p-9 rounded-3xl transition-all duration-300 shadow-[0_8px_32px_rgba(255,51,51,0.12)] hover:shadow-[0_12px_40px_rgba(255,51,51,0.2)]"
-              style={{
-                background: 'rgba(18, 18, 22, 0.65)',
-                backdropFilter: 'blur(16px)',
-                WebkitBackdropFilter: 'blur(16px)',
-                border: '1px solid rgba(255, 51, 51, 0.25)',
-              }}
-            >
-              {/* Header with Icon */}
-              <div className="flex items-center justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-400 flex items-center justify-center shadow-[0_0_15px_rgba(239,68,68,0.25)]">
-                  <GraduationCap size={24} />
-                </div>
-                <span className="text-[11px] font-mono px-3 py-1 rounded-full bg-red-950/60 border border-red-500/30 text-red-400 uppercase tracking-wider">
-                  Degree
-                </span>
-              </div>
-
-              {/* Degree Title & Institution */}
-              <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug mb-2">
-                Bachelor of Vocation (B.Voc) in Business Process and Data Analytics
-              </h3>
-              
-              <div className="flex items-center gap-2 text-sm text-neutral-300 font-medium mb-6">
-                <Building size={16} className="text-orange-400 shrink-0" />
-                <span className="text-white">Bharathiar University</span>
-              </div>
-
-              {/* Focus Areas */}
-              <div className="pt-6 border-t border-white/10 space-y-3.5">
-                <div className="text-xs font-semibold uppercase tracking-wider text-red-400 flex items-center gap-1.5">
-                  <BookmarkCheck size={14} />
-                  <span>Curriculum & Specialized Focus Areas</span>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+          {/* Degree Card */}
+          <div className="lg:col-span-5 flex">
+            <article className="card-surface rounded-2xl p-7 sm:p-8 flex flex-col justify-between w-full">
+              <div>
+                <div className="flex items-center justify-between gap-3 mb-6">
+                  <div className="w-11 h-11 rounded-xl bg-[#090B1A] border border-white/10 text-[#C084FC] flex items-center justify-center">
+                    <GraduationCap size={22} />
+                  </div>
+                  <span className="font-mono text-xs text-slate-400 tabular-nums">
+                    2021 – 2024
+                  </span>
                 </div>
 
-                <div className="space-y-2.5">
-                  {focusAreas.map((area, idx) => (
-                    <div key={idx} className="flex items-start gap-2.5 text-xs text-[#E0E0E0]">
-                      <div className="w-1.5 h-1.5 rounded-full bg-red-500 shrink-0 mt-1.5" />
+                <div className="text-xs font-mono text-[#818CF8] mb-2">
+                  Undergraduate Degree
+                </div>
+                <h3 className="font-display text-2xl font-bold text-white leading-snug mb-3">
+                  Business Process and Data Analytics
+                </h3>
+                <div className="flex items-center gap-2 text-sm text-slate-300 mb-6">
+                  <Building2 size={15} className="text-[#C084FC]" />
+                  <span>Bharathiar University · Coimbatore</span>
+                </div>
+              </div>
+
+              <div className="pt-5 border-t border-white/10">
+                <div className="text-xs font-mono text-slate-400 mb-3">
+                  Core Focus Areas
+                </div>
+                <ul className="space-y-2.5">
+                  {focusAreas.map((area) => (
+                    <li key={area} className="flex items-start gap-2.5 text-sm text-slate-300">
+                      <CheckCircle2 size={14} className="text-[#34D399] shrink-0 mt-1" />
                       <span>{area}</span>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
-            </div>
+            </article>
           </div>
 
-          {/* Certifications Block (Right Column - Dedicated Interactive Cards) */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="flex items-center justify-between pb-2">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-red-400">
-                <Award size={15} />
-                <span>Executive & Academic Credentials</span>
-              </div>
-              <span className="text-xs font-mono text-neutral-500">3 Verified Programs</span>
-            </div>
-
-            <div className="space-y-4">
-              {certifications.map((cert, idx) => (
-                <div
-                  key={idx}
-                  className="p-6 sm:p-7 rounded-3xl transition-all duration-300 hover:-translate-y-1 group"
-                  style={{
-                    background: 'rgba(18, 18, 22, 0.65)',
-                    backdropFilter: 'blur(16px)',
-                    WebkitBackdropFilter: 'blur(16px)',
-                    border: '1px solid rgba(255, 51, 51, 0.25)',
-                  }}
-                >
-                  <div className="flex flex-wrap items-start justify-between gap-3 mb-3">
+          {/* Certifications List */}
+          <div className="lg:col-span-7 flex flex-col gap-5">
+            {certifications.map((cert) => (
+              <article
+                key={cert.title}
+                className="card-surface rounded-2xl p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_32px_rgba(76,29,149,0.2)] flex-1 flex flex-col justify-between"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
+                  <div className="flex items-start gap-3.5">
+                    <div className={`w-10 h-10 rounded-xl bg-[#090B1A] border border-white/10 flex items-center justify-center shrink-0 ${cert.accent}`}>
+                      <Award size={19} />
+                    </div>
                     <div>
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-red-500/15 border border-red-500/30 text-red-300">
-                        {cert.institution}
-                      </span>
-                      <h4 className="text-lg font-bold text-white tracking-tight mt-2 group-hover:text-red-200 transition-colors">
+                      <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 mb-1">
+                        <span className={`font-medium ${cert.accent}`}>{cert.institution}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{cert.focus}</span>
+                      </div>
+                      <h3 className="font-display text-lg font-semibold text-white tracking-tight">
                         {cert.title}
-                      </h4>
-                    </div>
-                    <span className="text-[11px] font-mono text-neutral-400 bg-black/40 border border-white/10 px-2.5 py-1 rounded-lg">
-                      {cert.tag}
-                    </span>
-                  </div>
-
-                  <div className="pt-4 border-t border-white/10">
-                    <div className="text-[11px] uppercase tracking-wider text-neutral-400 font-mono mb-2">
-                      Mastered Competencies:
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {cert.skills.map((skill) => (
-                        <span
-                          key={skill}
-                          className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-black/50 border border-white/10 text-neutral-300 group-hover:border-red-500/30 transition-colors"
-                        >
-                          {skill}
-                        </span>
-                      ))}
+                      </h3>
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
+
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-white/10">
+                  {cert.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="text-[11px] font-mono px-2.5 py-1 rounded-lg bg-[#090B1A] border border-white/10 text-slate-300"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </div>

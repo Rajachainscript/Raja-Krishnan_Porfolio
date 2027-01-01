@@ -1,41 +1,153 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
     --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-    --font-serif-italic: 'Playfair Display', 'Instrument Serif', Georgia, serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --canvas-bg: #050514;
+    --surface-card: #101224;
+    --surface-elevated: #14172e;
+    --accent-indigo: #818cf8;
+    --accent-violet: #a855f7;
+    --accent-fuchsia: #e879f9;
+  }
+
+  html {
+    background-color: var(--canvas-bg);
+    color: #f1f5f9;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: #000000;
-    color: #ffffff;
+    background-color: var(--canvas-bg);
+    color: #f1f5f9;
     overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
   }
 }
 
-.font-serif-italic {
-  font-family: 'Playfair Display', 'Instrument Serif', Georgia, serif;
-  font-style: italic;
+/* Signature indigo-violet architectural grid from reference 1 */
+.bg-hero-grid {
+  background-color: #050514;
+  background-image:
+    linear-gradient(to right, rgba(99, 102, 241, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.08) 1px, transparent 1px);
+  background-size: 52px 52px;
 }
 
-.heading-pop {
-  color: #ffffff;
-  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+/* Dotted grid mesh from reference 2 (Technical Skills Matrix) */
+.bg-matrix-grid {
+  background-color: #060617;
+  background-image:
+    radial-gradient(rgba(56, 189, 248, 0.22) 1px, transparent 1px),
+    linear-gradient(to right, rgba(99, 102, 241, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(99, 102, 241, 0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: -1px -1px, 0 0, 0 0;
 }
 
-.accent-glow {
-  color: #ff3333;
-  text-shadow: 0 0 15px rgba(255, 51, 51, 0.6);
+/* Signature Hero gradient text */
+.text-gradient-brand {
+  background: linear-gradient(90deg, #818cf8 0%, #c084fc 52%, #e879f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-.text-silver {
-  color: #e0e0e0;
+/* Signature Matrix section display gradient (lavender fading to indigo) */
+.text-gradient-matrix {
+  background: linear-gradient(90deg, #ddd6fe 0%, #a78bfa 45%, #312e81 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Glassmorphism utilities */
-.glass-panel {
-  background: rgba(18, 18, 18, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+.text-gradient-heading {
+  background: linear-gradient(90deg, #e0e7ff 0%, #a855f7 55%, #ec4899 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Dark surface card matching reference 2 */
+.card-surface {
+  background-color: rgba(16, 18, 36, 0.88);
+  border: 1px solid rgba(129, 140, 248, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.card-surface:hover {
+  border-color: rgba(168, 85, 247, 0.42);
+}
+
+/* Subtle violet ambient button glow from reference 1 */
+.btn-glow-dark {
+  background-color: #09091c;
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.22);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-glow-dark:hover {
+  background-color: #141236;
+  border-color: rgba(216, 180, 254, 0.65);
+  box-shadow: 0 0 32px rgba(168, 85, 247, 0.38);
+}
+
+.social-glow-tile {
+  background-color: rgba(23, 18, 48, 0.72);
+  border: 1px solid rgba(168, 85, 247, 0.26);
+  box-shadow: 0 0 22px rgba(139, 92, 246, 0.24);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.social-glow-tile:hover {
+  border-color: rgba(232, 121, 249, 0.65);
+  box-shadow: 0 0 28px rgba(192, 132, 252, 0.42);
+  transform: translateY(-2px);
+}
+
+/* Smooth cursor blink */
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.animate-caret {
+  animation: caret-blink 1.1s step-end infinite;
+}
+
+/* Gentle floating motion for hero illustration */
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-caret,
+  .animate-float-slow {
+    animation: none;
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
 }
